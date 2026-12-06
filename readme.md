@@ -359,6 +359,27 @@ this.datasources["azureConnection"] = {
 };
 ```
 
+## MatchBox
+
+MatchBox, the BoxLang native runtime, has a built-in SQL Server driver. You do not install this module there: a datasource with `driver: "mssql"` just works.
+
+It reads the same datasource settings as this module (`host`, `port`, `database`, `username`, `password`, `maxConnections`, `instanceName`), with the same defaults (host `localhost`, port `1433`, and with an `instanceName` the port is optional and found through the SQL Server Browser). `trustServerCertificate` defaults to `true` and can be set to `false` as a datasource setting. A missing `database` gives the same error (`The database property is required for the Microsoft JDBC Driver`).
+
+MatchBox talks to the server directly and has no JDBC, so other `custom` URL parameters are ignored.
+
+```javascript
+// Application.bx, the same on BoxLang and MatchBox
+this.datasources[ "myDB" ] = {
+    "driver"  : "mssql",
+    "host"    : "localhost",
+    "database": "mydb",
+    "username": "sa",
+    "password": "secret"
+};
+```
+
+See the [MatchBox documentation](https://matchbox.ortusbooks.com) for `matchbox.toml` datasources and the BoxLang compatible cache (`JDBCStore`) that can use one.
+
 ## Troubleshooting
 
 ### Common Connection Issues
